@@ -1,0 +1,26 @@
+[Unit]
+Description=AI-SOC Grafana Database Synchronization
+After=local-fs.target
+
+[Service]
+Type=simple
+User=ai-soc-sync
+Group=ai-soc-sync
+
+WorkingDirectory=/opt/ai-soc-project
+
+ExecStart=/usr/bin/python3 -u /opt/ai-soc-project/backend/grafana_sync.py
+
+Environment=AI_SOC_HOME=/opt/ai-soc-project
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/grafana/ai-soc-live
+
+[Install]
+WantedBy=multi-user.target
+

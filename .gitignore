@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local settings
+.env
+*.key
+evidence.key
+
+# Runtime data: databases, logs, evidence, captures
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl
+*_checkpoint.json
+logs/
+captures/
+*.pcap
+*.pcapng
+snort.alert*
+snort.log*
+
+# Backups and archives
+*.bak
+*_backup.py
+*.tar.gz
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,17 @@
+alert tcp 192.168.50.10 any -> 192.168.50.20 80 (msg:"LAB TEST - HTTP traffic to IIS"; sid:1000001; rev:1;)
+alert tcp 192.168.50.10 any -> 192.168.50.20 80 (msg:"LAB - HTTP GET request"; flow:to_server,established; content:"GET "; depth:4; sid:1000002; rev:1;)
+alert tcp 192.168.50.10 any -> 192.168.50.20 80 (msg:"LAB -Monitored HTTP path"; flow:to_server,established; content:"/lab-test-alert"; nocase; sid:1000003; rev:1;)
+alert icmp 192.168.50.30 any -> 192.168.50.20 any (msg:"AI-SOC LAB ICMP Ping Detected"; itype:8; sid:1000004; rev:1;)
+alert tcp 192.168.50.30 any -> 192.168.50.20 any (msg:"AI-SOC LAB TCP Reconnaisance Activity"; flags:S; ack:0; detection_filter:track by_src, count 5, seconds 60; sid:1000005; rev:1;)
+alert tcp 192.168.50.30 any -> 192.168.50.20 8080 (msg:"AI-SOC LAB HTTP 8080 Test Request"; flow:to_server, established; content: "GET /"; depth:5; sid: 1000006; rev:1;)
+alert tcp 192.168.50.30 any -> 192.168.50.20 8080 (msg:"AI-SOC LAB Encoded Path Traversal Attempt"; flow:to_server, established; content: "%2e%2e"; nocase; sid:1000007; rev:1;)
+alert tcp 192.168.50.20 8080 -> 192.168.50.30 any (msg:"AI-SOC LAB Repeated HTTP Authentication Failures"; flow:from_server,established; content:"401 Unauthorized"; detection_filter:track by_dst, count 5,seconds 60; sid:1000008; rev:1;)
+alert tcp 192.168.50.30 any -> 192.168.50.20 8080 (msg: "AI-SOC LAB SQL INJECTION PATTERN DETECTED"; flow:to_server, established; content: "GET /vulnerable?id="; content:"OR"; nocase; distance:0; within:30; sid:1000009; rev:1;)
+alert tcp 192.168.50.30 any -> 192.168.50.20 8080 (msg:"AI SOC LAB Unauthorized Admin Access Attempt";flow:to_server, established; content:"GET /admin/vulnerable?user=student"; depth:34; sid:10000010; rev:1;)
+alert tcp 192.168.50.30 any -> 192.168.50.20 8080 (msg:"AI SOC LAB Authenticated Unauthorized Admin Action Attempt"; flow:to_server, established; content:"POST /authorization/admin/vulnerable/action"; depth:43; sid:10000011; rev:1;)
+# $Id: local.rules,v 1.11 2004/07/23 20:15:44 bmc Exp $
+# ----------------
+# LOCAL RULES
+# ----------------
+# This file intentionally does not come with signatures.  Put your local
+# additions here.

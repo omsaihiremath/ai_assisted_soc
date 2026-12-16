@@ -1,0 +1,18 @@
+[Unit]
+Description=AI-SOC Live Snort Alert Collector
+After=snort.service
+Wants=snort.service
+
+[Service]
+Type=simple
+User=aisoc
+Group=aisoc
+WorkingDirectory=/opt/ai-soc-project/backend
+ExecStart=/opt/ai-soc-project/.venv/bin/python -u /opt/ai-soc-project/backend/live_alert_collector.py
+Environment=AI_SOC_HOME=/opt/ai-soc-project
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
