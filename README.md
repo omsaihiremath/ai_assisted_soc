@@ -4,7 +4,7 @@ A laboratory prototype that turns raw Snort intrusion alerts into structured, AI
 
 Built as a Computer Engineering 798 project for the M.S. in Computer Engineering (Cybersecurity) at San Diego State University, Fall 2026.
 
-Full project report: [PDF](docs/screenshots/Omsai_Hiremath_798_Project_Report.pdf)
+Full project report: [PDF](docs/Omsai_Hiremath_798_Project_Report.pdf)
 
 > **Lab use only.** The `lab-app/` code contains deliberately vulnerable endpoints (SQL injection, path traversal, broken access control, authentication abuse) that exist to trigger and validate detections. Run it only on an isolated network. Never expose it to the internet.
 
