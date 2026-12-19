@@ -10,6 +10,8 @@ Full project report: [PDF](docs/Omsai_Hiremath_798_Project_Report.pdf)
 
 ## How it works
 
+![AI-SOC architecture](docs/architecture-diagram.png)
+
 ```
  Test workstation ──► Cisco managed switch ──► Target hosts (IIS, Apache VM, custom Python app)
                             │ port mirroring (SPAN)
