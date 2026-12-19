@@ -32,6 +32,22 @@ Built as a Computer Engineering 798 project for the M.S. in Computer Engineering
 6. **Visibility for analysts.** A sync service publishes database snapshots to Grafana, and a Flask portal lets an analyst open a report and record a decision.
 7. **Application evidence.** The custom lab application writes structured JSONL evidence of what actually happened (for example, whether an admin setting changed) and forwards it to the backend, so network detections can be compared with real application outcomes.
 
+## Screenshots
+
+**Grafana monitoring dashboard** (Nov 14 to Dec 6, 2026): 23,871 Snort alerts, 167 AI reports, 1.47 min average AI analysis time.
+
+![Grafana dashboard overview](docs/screenshots/grafana-overview.png)
+
+**Incident investigation queue and AI processing status**
+
+![Grafana investigation queue](docs/screenshots/grafana-investigation-queue.png)
+
+**Analyst portal: an AI-assisted investigation of a SQL injection alert**, with deterministic severity, MITRE ATT&CK mapping and the analyst's decision.
+
+![Analyst portal report](docs/screenshots/analyst-portal-report.png)
+
+![Analyst portal AI investigation](docs/screenshots/analyst-portal-ai-investigation.png)
+
 ## Lab environment
 
 | System | Role | Address |
